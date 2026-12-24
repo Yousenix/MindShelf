@@ -47,7 +47,7 @@ class NoteModel(BaseModel):
 
 app = FastAPI(
     title="MindShelf - sort your ideas",
-    summary="API of MindShelf, a app for sorting and saving your ideas",
+    summary="API of MindShelf, a app for sorting and saving your ideas or notes",
 )
 
 
