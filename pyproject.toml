@@ -7,7 +7,14 @@ authors = [
     { name = "keyhan-112", email = "keyhan.kh1391@gmail.com" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "fastapi>=0.168.3",
+    "pytest>=9.2.0",
+    "pywebview>=6.2.1",
+    "requests>=2.34.2",
+    "sqlalchemy>=2.1.10",
+    "uvicorn>=0.58.0",
+]
 
 [project.scripts]
 mindshelf = "mindshelf:main"
@@ -15,3 +22,8 @@ mindshelf = "mindshelf:main"
 [build-system]
 requires = ["uv_build>=0.12.8,<0.13.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "black>=26.12.0",
+]
