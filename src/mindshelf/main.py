@@ -47,7 +47,7 @@ class NoteModel(BaseModel):
 
 app = FastAPI(
     title="MindShelf - sort your ideas",
-    summary="API of MindShelf, a app for sorting and saving your ideas",
+    summary="API of MindShelf, a app for sorting and saving your ideas or notes",
 )
 
 
@@ -117,10 +117,10 @@ def rm(id: int):
 
         res = session.execute(stmt).scalar_one_or_none()
 
-        if res:
+        if res is None:
             raise HTTPException(status_code=404, detail="Note not found")
 
-        session.delete(NotesTable)
+        session.delete(res)
         session.commit()
 
 
